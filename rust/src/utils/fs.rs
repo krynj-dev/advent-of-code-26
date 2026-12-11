@@ -16,7 +16,7 @@ pub fn read_character_list(path: &str) -> Vec<char> {
     let mut v: Vec<char> = Vec::new();
     for s in file.lines() {
         for c in s.chars() {
-            v.push(s.parse::<char>().unwrap());
+            v.push(c);
         }
     }
     v
