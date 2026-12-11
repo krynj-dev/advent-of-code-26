@@ -58,10 +58,8 @@ pub fn part2() {
     loop {
         let cur = order.chars().nth(curi).unwrap();
         seen.insert(cur);
-        println!("{}", cur);
         let prev = order.chars().nth(previ).unwrap();
         let c = freq_map.get(&cur).unwrap_or(&0);
-        println!("d {}", c);
         if c > &0 {
             d += get_dist(&pattern, &prev, &cur) + (c - 1) * 6;
             previ = curi;
