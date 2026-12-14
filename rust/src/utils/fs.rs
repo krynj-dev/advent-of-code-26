@@ -13,13 +13,15 @@ pub fn read_number_list(path: &str) -> Vec<i32> {
     v
 }
 
-pub fn read_character_list(path: &str) -> Vec<char> {
+pub fn read_character_list(path: &str) -> Vec<Vec<char>> {
     let file = readfile(path);
-    let mut v: Vec<char> = Vec::new();
+    let mut v: Vec<Vec<char>> = Vec::new();
     for s in file.lines() {
+        let mut l = Vec::new();
         for c in s.chars() {
-            v.push(c);
+            l.push(c);
         }
+        v.push(l);
     }
     v
 }

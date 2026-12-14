@@ -26,7 +26,8 @@ fn get_dist(pattern: &HashMap<char, i32>, f: &char, t: &char) -> i32 {
 pub fn part1() {
     let pattern = get_pattern();
 
-    let path = utils::fs::read_character_list("inputs/input021.txt");
+    let f = utils::fs::read_character_list("inputs/input021.txt");
+    let path = f.first().unwrap();
     let mut d = 0;
     for i in 0..path.len() {
         let source = match i {
@@ -43,7 +44,8 @@ pub fn part1() {
 pub fn part2() {
     let order = "roygbv";
     let pattern = get_pattern();
-    let path = utils::fs::read_character_list("inputs/input021.txt");
+    let f = utils::fs::read_character_list("inputs/input021.txt");
+    let path = f.first().unwrap();
     let mut freq_map = HashMap::new();
 
     path.iter().for_each(|n| {
